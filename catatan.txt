@@ -1,0 +1,77 @@
+PANDUAN MENGEDIT UNDANGAN DIGITAL
+==================================
+
+Berikut adalah panduan singkat untuk mengubah data-data dalam undangan ini agar sesuai dengan acara pernikahan Anda.
+
+1. MENGGANTI FOTO (Mempelai, Galeri, dll)
+------------------------------------------
+Lokasi: Folder `src/assets/`
+Caranya:
+- Siapkan foto Anda.
+- Ganti file yang ada di folder `src/assets/` dengan foto Anda, pastikan namanya SAMA.
+  - `couple.png`  -> Foto utama mempelai berdua
+  - `bg.png`      -> Foto background utama
+  - `gallery1.png`, `gallery2.png`, `gallery3.png` -> Foto untuk galeri
+  - `qris.png`    -> Ganti dengan foto QRIS asli Anda (screen capture dari m-banking/e-wallet)
+
+2. MENGGANTI JUDUL WEBSITE & SEO (Untuk Share WhatsApp)
+-------------------------------------------------------
+Lokasi: File `index.html` (di folder paling luar)
+Caranya:
+- Buka file `index.html`.
+- Cari baris `<title>The Wedding of Rizky & Sarah</title>` -> Ganti nama Rizky & Sarah dengan nama Anda.
+- Cari baris `<meta name="description" ...>` -> Ganti deskripsi agara sesuai.
+- Cari baris `<meta property="og:title" ...>` -> Ganti judul untuk preview WhatsApp.
+
+3. MENGGANTI MUSIK / LAGU
+--------------------------
+Lokasi: File `src/components/AudioPlayer.jsx`
+Caranya:
+- Jika ingin pakai link online:
+  Cari `const MUSIC_URL = '...'` dan ganti link di dalamnya.
+- Jika ingin pakai file lagu sendiri (mp3):
+  1. Simpan file mp3 di folder `src/assets/` (misal namanya `lagu.mp3`).
+  2. Di `AudioPlayer.jsx`, tambahkan baris ini di paling atas:
+     `import bgMusic from '../assets/lagu.mp3';`
+  3. Ubah `const MUSIC_URL = '...';` menjadi `const MUSIC_URL = bgMusic;`
+
+4. MENGGANTI NAMA MEMPELAI & ORANG TUA
+--------------------------------------
+Lokasi: File `src/components/Couple.jsx`
+Caranya:
+- Cari teks "Rizky Pratama" atau "Sarah Putri".
+- Ganti dengan nama lengkap dan nama panggilan Anda.
+- Ganti juga nama orang tua di bagian bawahnya.
+
+5. MENGGANTI JADWAL ACARA & LOKASI (MAPS)
+-----------------------------------------
+Lokasi: File `src/components/Event.jsx`
+Caranya:
+- Cari bagian `const eventDate = new Date(...)` untuk mengubah tanggal countdown.
+- Ganti teks jam akad/resepsi.
+- Ganti link Google Maps di tombol "Lihat Lokasi":
+  Cari link `https://www.google.com/maps/...` (di masa depan jika ditambahkan tombol map spesifik)
+  atau ganti link Calendar di bagian `href="https://calendar.google.com/..."`.
+
+6. MENGGANTI CERITA CINTA (LOVE STORY)
+--------------------------------------
+Lokasi: File `src/components/Story.jsx`
+Caranya:
+- Edit bagian `const stories = [...]`.
+- Anda bisa mengubah Tahun, Judul, dan Deskripsi ceritanya.
+- Anda bisa menambah atau mengurangi jumlah cerita dengan copy-paste blok `{ ... }`.
+
+7. MENGGANTI NOMOR REKENING (AMPLOP)
+------------------------------------
+Lokasi: File `src/components/Envelope.jsx`
+Caranya:
+- Cari `const accountNumber = "1234-5678-9000";` -> Ganti dengan nomor rekening Anda.
+- Cari teks "Bank BCA" atau "a.n Rizky Pratama" -> Ganti sesuai bank Anda.
+
+8. CARA MENJALANKAN
+-------------------
+- Install: `npm install`
+- Run: `npm run dev`
+- Build (untuk upload ke hosting): `npm run build`
+
+Selamat mencoba! Semoga pernikahannya lancar.
